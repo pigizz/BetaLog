@@ -101,7 +101,7 @@ export default function ClimbForm({ onSubmit }) {
           <fieldset>
             <legend className="text-sm font-semibold">Attempts</legend>
             <div className="mt-2 flex items-center rounded-lg border-2 border-rock/15 bg-white">
-              <button type="button" aria-label="Fewer attempts" onClick={() => set('attempts', Math.max(1, form.attempts - 1))} className="px-3 py-2 text-lg font-bold text-moss">âˆ’</button>
+              <button type="button" aria-label="Fewer attempts" onClick={() => set('attempts', Math.max(1, form.attempts - 1))} className="px-3 py-2 text-lg font-bold text-moss">−</button>
               <span className="flex-1 text-center font-semibold" aria-live="polite">{form.attempts}</span>
               <button type="button" aria-label="More attempts" onClick={() => set('attempts', form.attempts + 1)} className="px-3 py-2 text-lg font-bold text-moss">+</button>
             </div>
@@ -147,7 +147,7 @@ export default function ClimbForm({ onSubmit }) {
         {error && <p className="rounded-lg border-l-4 border-rust bg-white px-4 py-3 text-sm text-rust">{error}</p>}
 
         <button disabled={!!status} className="w-full rounded-lg bg-moss py-3 font-semibold text-white transition-colors hover:bg-moss-dark disabled:opacity-50">
-          {status === 'uploading' ? 'Uploading videoâ€¦' : status === 'saving' ? 'Savingâ€¦' : `Add ${form.grade}`}
+          {status === 'uploading' ? 'Uploading video…' : status === 'saving' ? 'Saving…' : `Add ${form.grade}`}
         </button>
       </div>
     </form>

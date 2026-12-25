@@ -60,7 +60,7 @@ export default function Sessions() {
           )}
         </div>
 
-        {loading && <p className="py-8 text-rock/70">Loading your sessionsâ€¦</p>}
+        {loading && <p className="py-8 text-rock/70">Loading your sessions…</p>}
         {error && (
           <p className="mt-4 rounded-lg border-l-4 border-rust bg-white px-4 py-3 text-sm text-rust">
             Couldn't load your sessions: {error}. Check the API server is running, then refresh.

@@ -57,7 +57,7 @@ export default function ClimbCard({ climb, onDelete }) {
               <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
                 {videoUrl ? <rect x="3" y="3" width="10" height="10" rx="1.5" fill="currentColor" /> : <path d="M4 2.5v11l9-5.5z" fill="currentColor" />}
               </svg>
-              {loadingVideo ? 'Loadingâ€¦' : videoUrl ? 'Hide video' : 'Watch video'}
+              {loadingVideo ? 'Loading…' : videoUrl ? 'Hide video' : 'Watch video'}
             </button>
           )}
           {videoError && <p className="mt-2 text-sm text-rust">{videoError}</p>}

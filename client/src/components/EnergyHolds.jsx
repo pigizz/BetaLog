@@ -30,7 +30,7 @@ export default function EnergyHolds({ value, onChange, size = 'md' }) {
               type="button"
               role="radio"
               aria-checked={level === value}
-              aria-label={`${level} â€“ ${label}`}
+              aria-label={`${level} – ${label}`}
               onClick={() => onChange(level)}
               className={`${dim} rounded-[45%_55%_50%_50%/55%_45%_55%_45%] border-2 transition-transform active:scale-90 ${
                 filled ? 'border-moss bg-tea' : 'border-rock/20 bg-white hover:border-moss/50'

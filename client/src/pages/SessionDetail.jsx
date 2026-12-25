@@ -44,7 +44,7 @@ export default function SessionDetail() {
     </Link>
   )
 
-  if (loading) return <p className="text-rock/70">Loading sessionâ€¦</p>
+  if (loading) return <p className="text-rock/70">Loading session…</p>
   if (!session) {
     return (
       <div className="space-y-4">

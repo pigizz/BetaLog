@@ -62,7 +62,7 @@ export default function SessionForm({ onSubmit }) {
         {error && <p className="rounded-lg border-l-4 border-rust bg-white px-4 py-3 text-sm text-rust">{error}</p>}
 
         <button disabled={busy} className="w-full rounded-lg bg-moss py-3 font-semibold text-white transition-colors hover:bg-moss-dark disabled:opacity-50">
-          {busy ? 'Savingâ€¦' : 'Save session'}
+          {busy ? 'Saving…' : 'Save session'}
         </button>
       </div>
     </form>

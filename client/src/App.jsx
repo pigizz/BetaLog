@@ -19,7 +19,7 @@ export default function App() {
     return () => listener.subscription.unsubscribe()
   }, [])
 
-  if (loading) return <p className="p-6 text-rock/70">Loadingâ€¦</p>
+  if (loading) return <p className="p-6 text-rock/70">Loading…</p>
 
   // Pages shown to logged-in users get the navbar and a centred content area
   const withLayout = (page) => (

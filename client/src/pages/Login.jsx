@@ -67,7 +67,7 @@ export default function Login() {
               disabled={busy}
               className="w-full rounded-lg bg-moss py-3.5 font-semibold text-white transition-colors hover:bg-moss-dark disabled:opacity-50"
             >
-              {busy ? 'One momentâ€¦' : isLogin ? 'Log in' : 'Create account'}
+              {busy ? 'One moment…' : isLogin ? 'Log in' : 'Create account'}
             </button>
           </form>
 
