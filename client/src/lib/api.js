@@ -28,6 +28,7 @@ export const api = {
   getSession: (id) => request(`/api/sessions/${id}`),
   deleteSession: (id) => request(`/api/sessions/${id}`, { method: 'DELETE' }),
 
+  getAllClimbs: () => request('/api/climbs'),
   getClimbs: (sessionId) => request(`/api/sessions/${sessionId}/climbs`),
   createClimb: (sessionId, climb) =>
     request(`/api/sessions/${sessionId}/climbs`, { method: 'POST', body: JSON.stringify(climb) }),
