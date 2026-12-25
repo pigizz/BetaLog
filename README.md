@@ -28,7 +28,7 @@ Most climbers track progress in their heads, scattered phone notes, or not at al
 - [x] Log sessions (date, gym, duration, energy level)
 - [x] Log climbs per session (grade, style, attempts, sent or not)
 - [x] Add personal notes to each climb
-- [ ] Browse and filter climbing history
+- [x] Browse and filter climbing history
 
 ### Progress Dashboard
 - [ ] Grade pyramid
