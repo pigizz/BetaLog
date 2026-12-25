@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { getVideoUrl } from '../lib/storage'
 
-export default function ClimbCard({ climb, onDelete }) {
+// Pass session to show where and when it was climbed, and onDelete to allow deleting
+export default function ClimbCard({ climb, session, onDelete }) {
   const [videoUrl, setVideoUrl] = useState(null)
   const [videoError, setVideoError] = useState('')
   const [loadingVideo, setLoadingVideo] = useState(false)
@@ -38,13 +40,23 @@ export default function ClimbCard({ climb, onDelete }) {
               </span>
               {climb.style && <span className="ml-2 rounded-full bg-rock/10 px-2.5 py-0.5 capitalize">{climb.style}</span>}
             </p>
-            <button
-              onClick={() => onDelete(climb.id)}
-              className="rounded-md px-2 py-1 text-sm text-rock/50 transition-colors hover:bg-rust/10 hover:text-rust focus:text-rust sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
-            >
-              Delete
-            </button>
+            {onDelete && (
+              <button
+                onClick={() => onDelete(climb.id)}
+                className="rounded-md px-2 py-1 text-sm text-rock/50 transition-colors hover:bg-rust/10 hover:text-rust focus:text-rust sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
+              >
+                Delete
+              </button>
+            )}
           </div>
+
+          {session && (
+            <p className="mt-2 text-sm text-rock/70">
+              <Link to={`/sessions/${session.id}`} className="font-semibold text-moss hover:underline">{session.gym}</Link>
+              {', '}
+              {new Date(`${session.session_date}T00:00:00`).toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' })}
+            </p>
+          )}
 
           {climb.notes && <p className="mt-2 max-w-prose leading-relaxed text-rock/90">{climb.notes}</p>}
 

@@ -5,6 +5,7 @@ import Navbar from './components/Navbar'
 import Login from './pages/Login'
 import Sessions from './pages/Sessions'
 import SessionDetail from './pages/SessionDetail'
+import History from './pages/History'
 
 export default function App() {
   const [session, setSession] = useState(null)
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/login" element={session ? <Navigate to="/" /> : <Login />} />
         <Route path="/" element={session ? withLayout(<Sessions />) : <Navigate to="/login" />} />
         <Route path="/sessions/:id" element={session ? withLayout(<SessionDetail />) : <Navigate to="/login" />} />
+        <Route path="/history" element={session ? withLayout(<History />) : <Navigate to="/login" />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </BrowserRouter>
