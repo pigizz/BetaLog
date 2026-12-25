@@ -2,6 +2,7 @@ const express = require('express');
 const requireAuth = require('../middleware/auth');
 
 const VIDEO_BUCKET = 'climb-videos';
+const PAGE_SIZE = 1000;
 const GRADES = Array.from({ length: 18 }, (_, i) => `V${i}`);
 const STYLES = ['slab', 'overhang', 'vertical', 'crimp', 'dyno', 'roof'];
 
@@ -27,6 +28,29 @@ async function removeVideos(db, paths) {
 
 const router = express.Router();
 router.use(requireAuth);
+
+// GET /api/climbs — every climb the user has logged, with its session's gym
+// and date, newest session first. Supabase caps the rows returned per query,
+// so this keeps fetching pages until one comes back empty.
+router.get('/', async (req, res) => {
+  const climbs = [];
+
+  while (true) {
+    const { data, error } = await req.db
+      .from('climbs')
+      .select('*, sessions(id, gym, session_date)')
+      .order('created_at', { ascending: false })
+      .order('id')
+      .range(climbs.length, climbs.length + PAGE_SIZE - 1);
+
+    if (error) return res.status(500).json({ error: error.message });
+    if (!data.length) break;
+    climbs.push(...data);
+  }
+
+  climbs.sort((a, b) => b.sessions.session_date.localeCompare(a.sessions.session_date));
+  res.json(climbs);
+});
 
 // DELETE /api/climbs/:id — delete a climb and its video
 router.delete('/:id', async (req, res) => {

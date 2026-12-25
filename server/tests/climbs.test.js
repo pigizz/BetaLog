@@ -1,3 +1,7 @@
+// Wrapped so tests can swap in a fake Supabase client
+jest.mock('@supabase/supabase-js', () => ({ createClient: jest.fn() }));
+
+const supabase = require('@supabase/supabase-js');
 const request = require('supertest');
 const app = require('../src/app');
 const { validateClimb } = require('../src/routes/climbs');
@@ -30,7 +34,49 @@ describe('validateClimb', () => {
   });
 });
 
+describe('GET /api/climbs', () => {
+  // Stands in for Supabase: answers each query with the next page in the list
+  function mockPages(pages) {
+    const query = { range: jest.fn() };
+    query.select = query.order = () => query;
+    pages.forEach((page) => query.range.mockResolvedValueOnce(page));
+    jest.spyOn(supabase, 'createClient').mockReturnValue({
+      auth: { getUser: async () => ({ data: { user: { id: USER } }, error: null }) },
+      from: () => query,
+    });
+    return query;
+  }
+  const climb = (id, session_date) => ({ id, sessions: { session_date } });
+  const getClimbs = () => request(app).get('/api/climbs').set('Authorization', 'Bearer token');
+
+  afterEach(() => jest.restoreAllMocks());
+
+  test('returns climbs from every page, newest session first', async () => {
+    const query = mockPages([
+      { data: [climb('a', '2026-01-05'), climb('b', '2026-03-01')] },
+      { data: [climb('c', '2026-02-10')] },
+      { data: [] },
+    ]);
+    const res = await getClimbs();
+    expect(res.status).toBe(200);
+    expect(res.body.map((c) => c.id)).toEqual(['b', 'c', 'a']);
+    expect(query.range.mock.calls.map(([from]) => from)).toEqual([0, 2, 3]);
+  });
+
+  test('returns 500 when the database query fails', async () => {
+    mockPages([{ data: null, error: { message: 'db down' } }]);
+    const res = await getClimbs();
+    expect(res.status).toBe(500);
+    expect(res.body.error).toBe('db down');
+  });
+});
+
 describe('Climbs API auth', () => {
+  test('GET /api/climbs without a token returns 401', async () => {
+    const res = await request(app).get('/api/climbs');
+    expect(res.status).toBe(401);
+  });
+
   test('GET /api/sessions/:id/climbs without a token returns 401', async () => {
     const res = await request(app).get('/api/sessions/abc/climbs');
     expect(res.status).toBe(401);
