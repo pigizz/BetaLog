@@ -28,7 +28,7 @@ async function removeVideos(db, paths) {
 const router = express.Router();
 router.use(requireAuth);
 
-// DELETE /api/climbs/:id â€” delete a climb and its video
+// DELETE /api/climbs/:id — delete a climb and its video
 router.delete('/:id', async (req, res) => {
   const { data: climb, error: findError } = await req.db
     .from('climbs')

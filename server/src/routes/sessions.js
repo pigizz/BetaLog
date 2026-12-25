@@ -18,7 +18,7 @@ function validateSession(body) {
   return errors;
 }
 
-// GET /api/sessions â€” list the user's sessions, newest first,
+// GET /api/sessions — list the user's sessions, newest first,
 // with each session's climbs (grade and sent) for the logbook summary
 router.get('/', async (req, res) => {
   const { data, error } = await req.db
@@ -31,7 +31,7 @@ router.get('/', async (req, res) => {
   res.json(data);
 });
 
-// POST /api/sessions â€” log a new session
+// POST /api/sessions — log a new session
 router.post('/', async (req, res) => {
   const errors = validateSession(req.body);
   if (errors.length) return res.status(400).json({ errors });
@@ -55,7 +55,7 @@ router.post('/', async (req, res) => {
   res.status(201).json(data);
 });
 
-// GET /api/sessions/:id â€” one session
+// GET /api/sessions/:id — one session
 router.get('/:id', async (req, res) => {
   const { data, error } = await req.db
     .from('sessions')
@@ -68,7 +68,7 @@ router.get('/:id', async (req, res) => {
   res.json(data);
 });
 
-// DELETE /api/sessions/:id â€” delete a session, its climbs and their videos
+// DELETE /api/sessions/:id — delete a session, its climbs and their videos
 router.delete('/:id', async (req, res) => {
   const { data: climbs } = await req.db
     .from('climbs')
@@ -82,7 +82,7 @@ router.delete('/:id', async (req, res) => {
   res.status(204).end();
 });
 
-// GET /api/sessions/:id/climbs â€” climbs logged in a session, oldest first
+// GET /api/sessions/:id/climbs — climbs logged in a session, oldest first
 router.get('/:id/climbs', async (req, res) => {
   const { data, error } = await req.db
     .from('climbs')
@@ -94,7 +94,7 @@ router.get('/:id/climbs', async (req, res) => {
   res.json(data);
 });
 
-// POST /api/sessions/:id/climbs â€” log a climb in a session
+// POST /api/sessions/:id/climbs — log a climb in a session
 router.post('/:id/climbs', async (req, res) => {
   const errors = validateClimb(req.body, req.user.id);
   if (errors.length) return res.status(400).json({ errors });
