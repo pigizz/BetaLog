@@ -1,12 +1,12 @@
 <img src="logo/betalog-logo.png" alt="BetaLog" width="420" />
 
-# BetaLog ðŸ§—
+# BetaLog 🧗
 
 **A climbing journal that tracks your progress and uses AI to analyse your climbing videos.**
 
 BetaLog lets climbers log their sessions, track grade progression over time, and get AI-powered feedback on their climbs from uploaded videos.
 
-> ðŸš§ **Status:** In development
+> 🚧 **Status:** In development
 
 ---
 
@@ -104,10 +104,10 @@ cd server && npm test
 ## Project Structure
 ```
 betalog/
-â”œâ”€â”€ client/      React + Vite frontend
-â”œâ”€â”€ server/      Express API
-â”œâ”€â”€ database/    SQL schema
-â””â”€â”€ logo/        Logo files
+├── client/      React + Vite frontend
+├── server/      Express API
+├── database/    SQL schema
+└── logo/        Logo files
 ```
 
 ---
